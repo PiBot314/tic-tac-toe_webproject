@@ -22,7 +22,7 @@ from lobby_classes import (
 #just mantaining conventions of importing individual functions
 from db import get_user_details
 
-manager = ConnectionManager()
+# manager = ConnectionManager()
 
 def seed_database():
     with open('batch_data.csv', mode='r') as file:

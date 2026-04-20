@@ -11,7 +11,7 @@ import mysql.connector
 print("AUTH.py has STARTED")
 # ── MongoDB ───────────────────────────────────────────────────
 mongo_client = MongoClient(os.getenv("connection_string"))
-images_col   = mongo_client["ImgAssetStorage_DB"]["results"]
+images_col  = mongo_client["ImgAssetStorage_DB"]["results"]
 
 def remove_duplicate_images():
     print("Scanning for duplicate UIDs...")
@@ -46,6 +46,8 @@ def remove_duplicate_images():
 remove_duplicate_images()
 
 # ── Pre-compute encodings once at startup ─────────────────────
+# encodings_cache
+
 print("REALLLLLLLY LENGTHY WAIT COMING")
 db_images = {}
 for count, doc in enumerate(images_col.find({}, {"uid": 1, "image_bytes": 1, "_id": 0}), start=1):
